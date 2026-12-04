@@ -1,0 +1,6 @@
+{
+  "name": "Calcula Tu Dólar",
+  "description": "Calculadora cambiaria para Venezuela conectada a DolarAPI con tasas BCV, USDT y Euro, referencia rápida y guardado local.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
