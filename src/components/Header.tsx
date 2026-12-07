@@ -40,7 +40,7 @@ export function Header({ activeRate, rates, previousRates }: HeaderProps) {
 
       <div className="min-w-0 flex-1">
         <h1 className="font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-          Calcula Tu Dólar
+          CajaVe — Calculadora Cambiaria
         </h1>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-600 sm:text-sm">
           <span className="truncate font-medium text-slate-700">
