@@ -25,6 +25,68 @@
   </head>
   <body class="bg-[#e5e7eb] text-slate-900 antialiased selection:bg-sky-200 selection:text-sky-950">
     <div id="root"></div>
+
+    <section
+      id="apoyo-creador"
+      style="max-width: 420px; margin: 24px auto; padding: 20px; border-radius: 14px; background: #161822; color: #f5f7fa; font-family: 'Plus Jakarta Sans', sans-serif; border: 1px solid #2b2f42;"
+    >
+      <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700;">Apoyo al creador</h3>
+      <p style="margin: 0 0 14px; font-size: 14px; color: #c5cad6; line-height: 1.5;">
+        Si te resolvió la calculadora y quieres echarme una mano, <strong>cualquier monto cuenta</strong>. ¡Gracias por el apoyo!
+      </p>
+
+      <div
+        style="background: #1f2333; padding: 14px; border-radius: 10px; font-size: 14px; line-height: 1.7; border: 1px solid #2e344d;"
+      >
+        <div><strong>Monto:</strong> Cualquier monto</div>
+        <div><strong>Banco:</strong> Banco Mercantil (0105)</div>
+        <div><strong>Teléfono:</strong> 0422-2285128</div>
+        <div><strong>Cédula:</strong> V-36.092.368</div>
+      </div>
+
+      <button
+        type="button"
+        onclick="copiarPagoMovil()"
+        style="margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 8px; background: #22c55e; color: #08120c; font-weight: 700; font-size: 14px; cursor: pointer;"
+      >
+        Copiar datos de Pago Móvil
+      </button>
+      <p
+        id="estado-copia"
+        style="margin: 8px 0 0; font-size: 12px; color: #86efac; text-align: center; min-height: 16px;"
+      ></p>
+    </section>
+
+    <script>
+      function copiarPagoMovil() {
+        const texto = "0105 04222285128 36092368";
+        const mensaje = document.getElementById("estado-copia");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(texto)
+            .then(() => {
+              mensaje.innerText = "¡Datos copiados! Pégalos directo en tu banco.";
+            })
+            .catch(() => {
+              copiarRespaldo(texto, mensaje);
+            });
+        } else {
+          copiarRespaldo(texto, mensaje);
+        }
+      }
+
+      function copiarRespaldo(texto, mensaje) {
+        const temp = document.createElement("textarea");
+        temp.value = texto;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        mensaje.innerText = "¡Datos copiados! Pégalos directo en tu banco.";
+      }
+    </script>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
