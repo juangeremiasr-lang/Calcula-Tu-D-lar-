@@ -22,69 +22,78 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      html.dark body {
+        background: #0f1117 !important;
+        color: #e8eaf0 !important;
+      }
+      .dark-toggle {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 1000;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+        color: #1e293b;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        transition: background .2s, color .2s;
+      }
+      .dark-toggle:hover {
+        background: #eef2ff;
+      }
+      html.dark .dark-toggle {
+        background: #1f2333;
+        color: #f5f7fa;
+        border-color: #2e344d;
+      }
+      html.dark .dark-toggle:hover {
+        background: #2a2f45;
+      }
+    </style>
   </head>
-  <body class="bg-[#e5e7eb] text-slate-900 antialiased selection:bg-sky-200 selection:text-sky-950">
+  <body class="bg- text-slate-900 antialiased selection:bg-sky-200 selection:text-sky-950">
+
+    <button type="button" class="dark-toggle" id="theme-toggle" aria-label="Cambiar modo oscuro" title="Modo oscuro">
+      🌙
+    </button>
+
     <div id="root"></div>
 
-    <section
-      id="apoyo-creador"
-      style="max-width: 420px; margin: 24px auto; padding: 20px; border-radius: 14px; background: #161822; color: #f5f7fa; font-family: 'Plus Jakarta Sans', sans-serif; border: 1px solid #2b2f42;"
-    >
-      <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700;">Apoyo al creador</h3>
-      <p style="margin: 0 0 14px; font-size: 14px; color: #c5cad6; line-height: 1.5;">
-        Si te resolvió la calculadora y quieres echarme una mano, <strong>cualquier monto cuenta</strong>. ¡Gracias por el apoyo!
-      </p>
-
-      <div
-        style="background: #1f2333; padding: 14px; border-radius: 10px; font-size: 14px; line-height: 1.7; border: 1px solid #2e344d;"
-      >
-        <div><strong>Monto:</strong> Cualquier monto</div>
-        <div><strong>Banco:</strong> Banco Mercantil (0105)</div>
-        <div><strong>Teléfono:</strong> 0422-2285128</div>
-        <div><strong>Cédula:</strong> V-36.092.368</div>
-      </div>
-
-      <button
-        type="button"
-        onclick="copiarPagoMovil()"
-        style="margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 8px; background: #22c55e; color: #08120c; font-weight: 700; font-size: 14px; cursor: pointer;"
-      >
-        Copiar datos de Pago Móvil
-      </button>
-      <p
-        id="estado-copia"
-        style="margin: 8px 0 0; font-size: 12px; color: #86efac; text-align: center; min-height: 16px;"
-      ></p>
-    </section>
-
     <script>
-      function copiarPagoMovil() {
-        const texto = "0105 04222285128 36092368";
-        const mensaje = document.getElementById("estado-copia");
+      (function () {
+        var btn = document.getElementById("theme-toggle");
+        var KEY = "cajave-theme";
 
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard
-            .writeText(texto)
-            .then(() => {
-              mensaje.innerText = "¡Datos copiados! Pégalos directo en tu banco.";
-            })
-            .catch(() => {
-              copiarRespaldo(texto, mensaje);
-            });
-        } else {
-          copiarRespaldo(texto, mensaje);
+        function apply(theme) {
+          var isDark = theme === "dark";
+          document.documentElement.classList.toggle("dark", isDark);
+          btn.textContent = isDark ? "☀️" : "🌙";
+          btn.setAttribute("aria-label", isDark ? "Activar modo claro" : "Activar modo oscuro");
+          btn.setAttribute("title", isDark ? "Modo claro" : "Modo oscuro");
         }
-      }
 
-      function copiarRespaldo(texto, mensaje) {
-        const temp = document.createElement("textarea");
-        temp.value = texto;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        mensaje.innerText = "¡Datos copiados! Pégalos directo en tu banco.";
-      }
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          apply(saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          apply("dark");
+        }
+
+        btn.addEventListener("click", function () {
+          var next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+          apply(next);
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+        });
+      })();
     </script>
 
     <script type="module" src="/src/main.tsx"></script>
