@@ -327,7 +327,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#e5e7eb] px-3.5 py-4 text-slate-900 sm:px-6 sm:py-6">
+    <div className="min-h-screen bg-\ px-3.5 py-4 text-slate-900 dark:bg-\ dark:text-\ sm:px-6 sm:py-6">
       <main className="mx-auto w-full max-w-lg lg:grid lg:max-w-5xl lg:grid-cols-12 lg:items-start lg:gap-5">
         {/* Columna principal (flujo móvil exacto del 1 al 7) */}
         <div className="space-y-3.5 lg:col-span-7">
